@@ -1,8 +1,20 @@
 # VOID
 
-My Arch Linux and Hyprland desktop, themed after *Neon Genesis Evangelion*.
+My Arch Linux and Hyprland desktop, built off *Neon Genesis Evangelion* because I love the show.
 
-It borrows NERV's terminal screens but strips out the colour: black backgrounds, grey and white text, monospaced type. The agency is called VOID instead of NERV. The wallpaper is a line drawing of Shinji, falling.
+![Demo: opening terminals, the app launcher, notifications, the power menu and the lock screen](assets/demo.gif)
+
+It takes the look of NERV's terminal screens and strips out the colour: black backgrounds, grey and white text, monospaced type. NERV becomes VOID, the lock screen reports your sync ratio and AT-Field, and Shinji falls across the wallpaper.
+
+## Screenshots
+
+| Lock screen | Login screen |
+| --- | --- |
+| ![Lock screen](assets/lock.png) | ![Login screen](assets/login.png) |
+| **Terminals** | **Wallpaper and bar** |
+| ![Terminals](assets/terminals.png) | ![Desktop](assets/desktop.png) |
+| **App launcher** | **Notifications** |
+| ![App launcher](assets/launcher.png) | ![Notifications](assets/panel.png) |
 
 ## Where the theme shows up
 
@@ -46,8 +58,33 @@ Hack Nerd Font for the bar, terminal and launcher. JetBrains Mono for the lock s
 | `SUPER` + `1`-`0` | Go to workspace (add `SHIFT` to move the window there) |
 | `SUPER` + `S` | Scratchpad (add `SHIFT` to send the window there) |
 
-## How this folder works
+## Install
 
-The real files live here, and the places programs look for them (such as `~/.config/waybar/config`) are links back to this folder. Edit either one, then commit.
+Needs Arch Linux and Hyprland 0.55 or newer, because the config is written in Lua. I run it on a 1920x1080 AMD laptop.
 
-`packages.txt` lists what the desktop needs. The Graphite-Dark GTK theme is installed separately in `~/.themes` from <https://github.com/vinceliuice/Graphite-gtk-theme>.
+Back up your own configs first. Stow stops if a file it needs to link already exists, so move those out of the way.
+
+```sh
+git clone https://github.com/B1ep/dotfiles ~/dotfiles
+cd ~/dotfiles
+grep -v '^#' packages.txt | sudo pacman -S --needed -
+yay -S wlogout
+stow --no-folding .
+```
+
+For the login screen:
+
+```sh
+sudo cp -r sddm/void /usr/share/sddm/themes/
+printf '[Theme]\nCurrent=void\n' | sudo tee /etc/sddm.conf.d/zz-void.conf
+```
+
+The Graphite-Dark GTK theme is separate: <https://github.com/vinceliuice/Graphite-gtk-theme>.
+
+## How it works
+
+The real files live in this folder, and [GNU Stow](https://www.gnu.org/software/stow/) links them to where programs look for them, such as `~/.config/waybar/config`.
+
+## Credits
+
+This is an unofficial fan project. *Neon Genesis Evangelion* and its characters belong to their owners.
