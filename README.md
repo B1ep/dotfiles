@@ -1,10 +1,22 @@
 # VOID
 
-My Arch Linux and Hyprland desktop, built off *Neon Genesis Evangelion* because I love the show.
+VOID is the name I gave my custom Arch Linux and Hyprland setup: a monochrome desktop on an old laptop.
 
 ![Demo: opening terminals, the app launcher, notifications, the power menu and the lock screen](assets/demo.gif)
 
-It takes the look of NERV's terminal screens and strips out the colour: black backgrounds, grey and white text, monospaced type. NERV becomes VOID, the lock screen reports your sync ratio and AT-Field, and Shinji falls across the wallpaper.
+## Why I built it
+
+I started this in 2025 as a hobby, to pick up Linux and, as a technical PM, better understand how to work with code. I built the original setup before Claude could do all of it for me. I'm getting around to sharing it now, and used Claude to help tidy it up.
+
+The laptop didn't perform well to begin with. I revived it by swapping out a bad RAM stick, which meant opening up the whole bottom and putting it back together (much more of a pain than popping off a desktop's side panel). I'm really happy with how it runs now.
+
+Along the way I learned to set up an operating system by following documentation and to get around it from the terminal. That also gave me some context for how LLMs think and move around a computer. It led me to dig further into other personal projects, like a coffee tracker and my personal website.
+
+This is mainly for me, but I hope it shows that you can fix up an old laptop and have it running like new.
+
+I've also dabbled in spin-offs like Omarchy, which I enjoy using on my main PC.
+
+Some people may recognize the styling and references from *Neon Genesis Evangelion*. I really enjoy its style and took inspiration from it.
 
 ## Screenshots
 
@@ -16,31 +28,23 @@ It takes the look of NERV's terminal screens and strips out the colour: black ba
 | **App launcher** | **Notifications** |
 | ![App launcher](assets/launcher.png) | ![Notifications](assets/panel.png) |
 
-## Where the theme shows up
+## What's in it
 
 | Part | What it does | Config |
 | --- | --- | --- |
-| Lock screen | "VOID SYSTEM" header, clock, live uptime, CPU and memory. The sync ratio and AT-Field readouts are random numbers. A wrong password says "ACCESS DENIED". | `.config/hypr/hyprlock.conf` |
+| Lock screen | "VOID SYSTEM" header, clock, live uptime, CPU and memory, plus some decorative readouts. A wrong password says "ACCESS DENIED". | `.config/hypr/hyprlock.conf` |
 | Login screen | The VOID circle with the clock and password box inside it. Copy to `/usr/share/sddm/themes/`. | `sddm/void/` |
 | Power menu | Black and grey buttons | `.config/wlogout/` |
 | Top bar | Workspaces numbered `[01]` to `[10]`, uppercase clock, system stats in a drawer | `.config/waybar/` |
 | Notifications | "VOID NOTIFICATIONS" panel | `.config/swaync/` |
 | Terminal | Greyscale version of all 16 terminal colours | `.config/kitty/` |
 | Prompt | Grey, with an `@` as the cursor | `.config/starship.toml` |
-| App launcher | Uppercase, greyscale icons | `.config/wofi/` |
+| App launcher | Black panel with a search box and app icons | `.config/wofi/` |
 | Window manager | Rounded, slightly see-through windows with blur. White-to-grey border. | `.config/hypr/hyprland.lua` |
 
 ## Colours and fonts
 
-| Use | Value |
-| --- | --- |
-| Background | `#000000` |
-| Text | `#e0e0e0`, bright `#ffffff` |
-| Muted text | `#808080` |
-| Lines and borders | `#404040`, `#606060`, `#b0b0b0` |
-| Active window border | `#ffffff` to `#606060` |
-
-Hack Nerd Font for the bar, terminal and launcher. JetBrains Mono for the lock screen and notifications.
+Black background (`#000000`) with white and grey text and borders. Hack Nerd Font for the bar, terminal and launcher; JetBrains Mono for the lock screen and notifications.
 
 ## Keys
 
@@ -59,6 +63,8 @@ Hack Nerd Font for the bar, terminal and launcher. JetBrains Mono for the lock s
 | `SUPER` + `S` | Scratchpad (add `SHIFT` to send the window there) |
 
 ## Install
+
+The real files live in this repo, and [GNU Stow](https://www.gnu.org/software/stow/) links them to where programs look for them, such as `~/.config/waybar/config`.
 
 Needs Arch Linux and Hyprland 0.55 or newer, because the config is written in Lua. I run it on a 1920x1080 AMD laptop.
 
@@ -80,10 +86,6 @@ printf '[Theme]\nCurrent=void\n' | sudo tee /etc/sddm.conf.d/zz-void.conf
 ```
 
 The Graphite-Dark GTK theme is separate: <https://github.com/vinceliuice/Graphite-gtk-theme>.
-
-## How it works
-
-The real files live in this folder, and [GNU Stow](https://www.gnu.org/software/stow/) links them to where programs look for them, such as `~/.config/waybar/config`.
 
 ## Credits
 
