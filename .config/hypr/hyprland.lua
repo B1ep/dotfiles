@@ -18,12 +18,14 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("hypridle")
     hl.exec_cmd("hyprpaper")
     hl.exec_cmd("waybar")
+    hl.exec_cmd("/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1") -- admin password prompts
 end)
 
 ---- ENVIRONMENT ----
 
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
+hl.env("XDG_MENU_PREFIX", "arch-") -- lets Dolphin find apps for "Open with"
 
 ---- LOOK AND FEEL ----
 
@@ -33,8 +35,8 @@ hl.config({
         gaps_out    = 10,
         border_size = 2,
         col = {
-            active_border   = { colors = { "rgba(cba6f7ee)", "rgba(89b4faee)" }, angle = 45 }, -- mauve to blue
-            inactive_border = "rgba(6c7086aa)",
+            active_border   = { colors = { "rgba(ffffffee)", "rgba(606060ee)" }, angle = 45 }, -- white to grey
+            inactive_border = "rgba(404040aa)",
         },
         layout = "dwindle",
     },
@@ -56,7 +58,7 @@ hl.config({
     master     = { new_status = "master" },
     misc = {
         force_default_wallpaper = -1,
-        disable_hyprland_logo   = false,
+        disable_hyprland_logo   = true,
     },
     input = {
         kb_layout    = "us",
@@ -111,6 +113,11 @@ run(mainMod .. " + B",      browser)
 run(mainMod .. " + C",      '~/bin/launch-webapp "https://claude.ai"')
 run(mainMod .. " + Y",      '~/bin/launch-webapp "https://youtube.com"')
 run(mainMod .. " + L",      "hyprlock")
+
+-- Screenshots: drag to select an area, or add SHIFT for the whole screen
+run(mainMod .. " + X",         "~/bin/screenshot area")
+run(mainMod .. " + SHIFT + X", "~/bin/screenshot full")
+run("Print",                   "~/bin/screenshot area")
 
 -- Windows
 hl.bind(mainMod .. " + W", hl.dsp.window.close())
