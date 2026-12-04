@@ -1,0 +1,236 @@
+* {
+  font-family: "JetBrains Mono", "Hack Nerd Font Mono", monospace;
+  font-weight: 500;
+}
+
+/* Main notification window */
+.notification-row {
+  outline: none;
+  margin: 0;
+  padding: 0;
+}
+
+.notification {
+  background: rgba(0, 0, 0, 0.95);
+  border: 2px solid #606060;
+  border-radius: 8px;
+  margin: 10px;
+  padding: 0;
+}
+
+.notification-content {
+  background: transparent;
+  padding: 15px;
+  margin: 0;
+}
+
+.close-button {
+  background: #1a1a1a;
+  color: #ffffff;
+  border-radius: 4px;
+  border: 1px solid #606060;
+  margin: 5px;
+  padding: 5px;
+  min-width: 20px;
+  min-height: 20px;
+}
+
+.close-button:hover {
+  background: #303030;
+  color: #ffffff;
+}
+
+.notification-default-action {
+  background: transparent;
+  border-radius: 8px;
+  margin: 0;
+  padding: 0;
+}
+
+.notification-default-action:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* Summary (app name/title) */
+.summary {
+  font-size: 14px;
+  font-weight: bold;
+  color: #ffffff;
+  text-shadow: none;
+  margin-bottom: 5px;
+}
+
+/* Body text */
+.body {
+  font-size: 12px;
+  color: #c0c0c0;
+  text-shadow: none;
+}
+
+/* Time */
+.time {
+  font-size: 10px;
+  color: #808080;
+  margin-top: 5px;
+}
+
+/* App icon - monochrome */
+.image {
+  margin-right: 10px;
+  -gtk-icon-effect: dim;
+  filter: grayscale(100%) brightness(2) contrast(0.8);
+}
+
+/* Control Center */
+.control-center {
+  background: rgba(0, 0, 0, 0.98);
+  border: 2px solid #606060;
+  border-radius: 8px;
+}
+
+/* Control Center Title */
+.control-center .widget-title {
+  background: #000000;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: bold;
+  padding: 15px;
+  margin: 0;
+  border-bottom: 2px solid #404040;
+  text-align: center;
+}
+
+.widget-title > label {
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.widget-title > button {
+  background: #1a1a1a;
+  color: #ffffff;
+  border: 1px solid #606060;
+  border-radius: 4px;
+  padding: 8px 16px;
+  font-size: 11px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.widget-title > button:hover {
+  background: #303030;
+}
+
+/* DND Toggle */
+.widget-dnd {
+  background: #000000;
+  padding: 10px;
+  margin: 10px;
+  border: 1px solid #404040;
+}
+
+.widget-dnd > switch {
+  background: #1a1a1a;
+  border: 1px solid #606060;
+  border-radius: 12px;
+}
+
+.widget-dnd > switch:checked {
+  background: #ffffff;
+}
+
+.widget-dnd > switch slider {
+  background: #808080;
+  border-radius: 12px;
+}
+
+.widget-dnd > switch:checked slider {
+  background: #000000;
+}
+
+.widget-dnd > label {
+  color: #c0c0c0;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+/* Notification list in control center */
+.notification-row .notification-background {
+  background: #0a0a0a;
+  border: 1px solid #404040;
+  border-radius: 8px;
+  margin: 5px;
+  padding: 0;
+}
+
+.notification-row .notification-background .notification {
+  background: transparent;
+  border: none;
+  margin: 0;
+}
+
+.notification-row .notification-background .notification .notification-content {
+  padding: 10px;
+}
+
+/* Urgency levels */
+.low {
+  border-left: 3px solid #808080;
+}
+
+.normal {
+  border-left: 3px solid #b0b0b0;
+}
+
+.critical {
+  border-left: 3px solid #ffffff;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* Scrollbar */
+scrollbar {
+  background: #000000;
+  border-left: 1px solid #404040;
+}
+
+scrollbar slider {
+  background: #404040;
+  border-radius: 0;
+}
+
+scrollbar slider:hover {
+  background: #606060;
+}
+
+/* Buttons */
+.notification-action {
+  background: #1a1a1a;
+  color: #ffffff;
+  border: 1px solid #606060;
+  border-radius: 4px;
+  margin: 5px;
+  padding: 8px;
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+.notification-action:hover {
+  background: #303030;
+}
+
+/* Progress bar */
+progressbar {
+  background: #1a1a1a;
+  border: 1px solid #404040;
+  border-radius: 4px;
+}
+
+progressbar progress {
+  background: #ffffff;
+  border-radius: 4px;
+}
+
+/* Make all icons monochrome */
+image {
+  -gtk-icon-effect: dim;
+}

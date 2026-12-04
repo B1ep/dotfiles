@@ -1,0 +1,12 @@
+#!/bin/bash
+# Web app launcher script
+# Hardcoded to use Chromium in app mode (no browser UI, not fullscreen)
+
+# Check if chromium is installed
+if ! command -v chromium &>/dev/null; then
+    echo "Error: Chromium is not installed. Please install it with: sudo pacman -S chromium" >&2
+    exit 1
+fi
+
+# Launch in app mode
+exec setsid chromium --app="$1" "${@:2}" &>/dev/null &

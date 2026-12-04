@@ -1,0 +1,188 @@
+* {
+    border: none;
+    border-radius: 0;
+    font-family: "Hack Nerd Font Mono", "Symbols Nerd Font Mono", monospace;
+    font-size: 13px;
+    min-height: 0;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+}
+
+window#waybar {
+    background: #000000;
+    border-bottom: 2px solid #404040;
+    color: #ffffff;
+}
+
+tooltip {
+    background: #0a0a0a;
+    border: 1px solid #606060;
+}
+
+tooltip label {
+    color: #e0e0e0;
+}
+
+/* Workspaces */
+#workspaces button {
+    padding: 0 10px;
+    background: transparent;
+    color: #808080;
+    border-bottom: 2px solid transparent;
+    transition: all 0.3s ease;
+}
+
+#workspaces button.active {
+    color: #ffffff;
+    background: #1a1a1a;
+    border-bottom: 2px solid #b0b0b0;
+}
+
+#workspaces button.active label {
+    font-weight: bold;
+}
+
+#workspaces button:hover {
+    background: #1a1a1a;
+    color: #c0c0c0;
+}
+
+/* Workspace-specific active styling */
+#workspaces button.active:nth-child(1) label { -gtk-icon-transform: none; }
+#workspaces button.active:nth-child(2) label { -gtk-icon-transform: none; }
+#workspaces button.active:nth-child(3) label { -gtk-icon-transform: none; }
+#workspaces button.active:nth-child(4) label { -gtk-icon-transform: none; }
+#workspaces button.active:nth-child(5) label { -gtk-icon-transform: none; }
+
+/* All modules - uniform background */
+#window,
+#clock,
+#custom-clock,
+#battery,
+#backlight,
+#network,
+#pulseaudio,
+#bluetooth,
+#tray,
+#custom-power,
+#cpu,
+#memory,
+#disk,
+#custom-metrics-toggle,
+#custom-hardware-toggle,
+#custom-tray-toggle {
+    padding: 0 10px;
+    background: transparent;
+    color: #e0e0e0;
+}
+
+/* Window title - slightly dimmed */
+#window {
+    color: #b0b0b0;
+    font-style: italic;
+}
+
+/* Tray - reduce padding for better spacing */
+#tray {
+    padding: 0 5px;
+}
+
+/* Custom clock - make it stand out */
+#custom-clock {
+    color: #ffffff;
+    font-weight: bold;
+}
+
+/* System metrics */
+#cpu,
+#memory,
+#disk {
+    color: #c0c0c0;
+    font-size: 12px;
+}
+
+/* Toggle buttons for collapsible groups */
+#custom-metrics-toggle,
+#custom-hardware-toggle,
+#custom-tray-toggle {
+    color: #ffffff;
+    font-size: 16px;
+    padding: 0 12px;
+}
+
+#custom-metrics-toggle:hover,
+#custom-hardware-toggle:hover,
+#custom-tray-toggle:hover {
+    background: #1a1a1a;
+    color: #ffffff;
+}
+
+
+/* Collapsible group styling */
+group#metrics,
+group#hardware {
+    background: transparent;
+}
+
+/* Battery states */
+#battery.charging {
+    color: #c0c0c0;
+}
+
+#battery.warning:not(.charging) {
+    color: #d0d0d0;
+}
+
+#battery.critical:not(.charging) {
+    color: #ffffff;
+    font-weight: bold;
+    animation-name: blink;
+    animation-duration: 0.5s;
+    animation-timing-function: steps(12);
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+
+/* Bluetooth */
+#bluetooth {
+    color: #c0c0c0;
+}
+
+#bluetooth.connected {
+    color: #ffffff;
+}
+
+#bluetooth.disabled {
+    color: #606060;
+}
+
+/* System Tray - Monochrome icons */
+#tray > .passive {
+    -gtk-icon-effect: dim;
+    -gtk-icon-shadow: none;
+}
+
+#tray > .active {
+    -gtk-icon-effect: highlight;
+}
+
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+    animation-name: blink-tray;
+    animation-duration: 1s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+
+@keyframes blink {
+    to {
+        color: #505050;
+    }
+}
+
+@keyframes blink-tray {
+    to {
+        opacity: 0.5;
+    }
+}
