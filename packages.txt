@@ -1,0 +1,31 @@
+# Needed for this desktop. Official Arch repos:
+hyprland
+hypridle
+hyprlock
+hyprpaper
+xdg-desktop-portal-hyprland
+waybar
+wofi
+kitty
+swaync
+starship
+zsh
+zsh-autosuggestions
+zsh-syntax-highlighting
+neovim
+firefox
+chromium
+dolphin
+brightnessctl
+playerctl
+pavucontrol
+blueman
+network-manager-applet
+nm-connection-editor
+papirus-icon-theme
+cantarell-fonts
+ttf-hack-nerd
+ttf-jetbrains-mono
+stow
+# AUR (install with yay):
+# wlogout
